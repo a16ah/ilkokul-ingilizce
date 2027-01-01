@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayfa 64 – Wardrobe Interactive | 3. Sınıf İngilizce</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --primary: #3b6ef5;
+      --primary-dark: #2852c4;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(30, 41, 59, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #3b6ef5, #6d5dfc);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    header h1 { font-size: 1.45rem; }
+    header p { font-size: 0.92rem; opacity: 0.92; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: none;
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel.active { display: block; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .chip {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: #e0e7ff;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+    }
+    .flashcard {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s, background 0.18s;
+      position: relative;
+      user-select: none;
+    }
+    .flashcard:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+    .flashcard.new-word { border-color: #fcd34d; background: #fffbeb; }
+    .badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .emoji { font-size: 2.8rem; margin-bottom: 8px; display: block; }
+    .word { font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .meaning {
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-top: 4px;
+      min-height: 20px;
+      font-weight: 600;
+    }
+    .speak-btn {
+      margin-top: 8px;
+      border: none;
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .quiz-box { text-align: center; max-width: 600px; margin: 0 auto; }
+    .quiz-emoji { font-size: 4.5rem; margin: 12px 0; }
+    .quiz-prompt { font-size: 1.15rem; font-weight: 600; margin-bottom: 16px; }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .opt-btn {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #eff6ff; }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .score-pill {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+    .primary-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary-btn:hover { background: var(--primary-dark); }
+    .cloze-text {
+      line-height: 2.3;
+      font-size: 1.06rem;
+      background: #f0f5ff;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid #bfdbfe;
+    }
+    .cloze-text input {
+      width: 125px;
+      padding: 4px 8px;
+      border: 2px solid #93c5fd;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 0 3px;
+    }
+    .cloze-text input.ok { border-color: var(--success); background: #dcfce7; }
+    .cloze-text input.err { border-color: var(--danger); background: #fee2e2; }
+    .hint-box {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .tpr-list {
+      display: grid;
+      gap: 10px;
+    }
+    .tpr-item {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Theme 3: Personal Life — Sayfa 64</h1>
+        <p>Akıllı Tahta Kelime Kartları, Sesli Dinleme, Mini Quiz ve Boşluk Doldurma</p>
+      </div>
+      <div class="score-pill" id="globalTip">15 Hedef Kelime</div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('cards', this)">1. Kelime Kartları</button>
+      <button class="tab-btn" onclick="openTab('quiz', this)">2. Bul Bakalım (Quiz)</button>
+      <button class="tab-btn" onclick="openTab('cloze', this)">3. Ex. 11 Gardırop Metni</button>
+      <button class="tab-btn" onclick="openTab('tpr', this)">4. Öğretmen TPR Notu</button>
+    </div>
+
+    <section id="cards" class="panel active">
+      <div class="filter-bar">
+        <button class="chip active" onclick="filterCards('all', this)">Tümü (15)</button>
+        <button class="chip" onclick="filterCards('new', this)">Yeni / Zor Kelimeler (7)</button>
+        <button class="chip" onclick="filterCards('easy', this)">Daha Tanıdık (8)</button>
+        <span style="margin-left:auto;font-size:0.88rem;color:var(--muted);">Kartın üzerine tıkla → Türkçe anlamını aç</span>
+      </div>
+      <div class="grid" id="cardGrid"></div>
+    </section>
+
+    <section id="quiz" class="panel">
+      <div class="quiz-box">
+        <div class="score-pill" id="quizScore">Skor: 0 / 0</div>
+        <div class="quiz-emoji" id="quizEmoji"></div>
+        <div class="quiz-prompt">Bu hangisi? Doğru kelimeyi seç ve seslendir:</div>
+        <div class="options" id="quizOptions"></div>
+        <div class="status-msg" id="quizMsg"></div>
+        <button class="primary-btn" onclick="nextQuestion()" style="margin-top:8px;">Sonraki Soru →</button>
+      </div>
+    </section>
+
+    <section id="cloze" class="panel">
+      <p style="margin-bottom:12px;color:var(--muted);font-size:0.95rem;">
+        <strong>Ex. 11 (Look and complete):</strong> Görsel ipuçlarına göre boşlukları İngilizce kelimelerle doldur ve kontrol et.
+      </p>
+      <div class="cloze-text">
+        I've got a red 👗 <input data-ans="skirt" placeholder="1. etek" value="skirt" class="ok">,
+        a yellow 🟨👗 <input data-ans="dress" placeholder="2. elbise">,
+        and a pink sweatshirt in the wardrobe.
+        My favourite yellow 🧶 <input data-ans="jumper" placeholder="3. kazak">
+        and grey 🧦 <input data-ans="socks" placeholder="4. çorap"> are there, too.
+        My uniform is on the door.
+        Here is my purple 🧥 <input data-ans="coat" placeholder="5. mont">, I love it.
+        I've got black 👞 <input data-ans="shoes" placeholder="6. ayakkabı">
+        and brown 🥾 <input data-ans="boots" placeholder="7. bot"> right there.
+        There is a 📿 <input data-ans="necklace" placeholder="8. kolye"> and a small black bag.
+        There are two earrings and cool 🕶️ <input data-ans="sunglasses" placeholder="9. gözlük"> on the table.
+        Look at my bed. My clothes are ready for today,
+        blue 👖 <input data-ans="jeans" placeholder="10. kot pantolon"> and a green jacket.
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="primary-btn" onclick="checkCloze()">Kontrol Et</button>
+        <button class="tab-btn" onclick="showClozeAnswers()">Cevapları Göster</button>
+        <button class="tab-btn" onclick="resetCloze()">Temizle</button>
+      </div>
+      <div class="status-msg" id="clozeMsg"></div>
+      <div class="hint-box">Kelime Bankası: dress, jumper, socks, coat, shoes, boots, necklace, sunglasses, jeans</div>
+    </section>
+
+    <section id="tpr" class="panel">
+      <div class="tpr-list">
+        <div class="tpr-item"><strong>1. Adım — 3 dk (Isınma):</strong> Sadece daha tanıdık 8 kelimeyi (bag, coat, shoes, dress, jacket, skirt, socks, jeans) sınıfta öğrencilerin üzerindekileri göstererek tekrar et.</div>
+        <div class="tpr-item"><strong>2. Adım — 10 dk (Yeni / Zor 7 Kelime):</strong> <em>earrings, necklace, sunglasses, jumper, sweatshirt, uniform, boots</em> için hareket eşleştir: küpe takma, kolye düzeltme, gözlük takma, kazak giyme, bot bağlama.</div>
+        <div class="tpr-item"><strong>3. Adım — 5 dk (Oyun):</strong> "Bul Bakalım" sekmesini aç; 2 takım oluştur, her doğru tahminde öğrenciden <em>"I've got (a) ..."</em> cümlesiyle tekrar etmesini iste.</div>
+        <div class="tpr-item"><strong>4. Adım — 10 dk (Kitap Ex. 11):</strong> Önce tahtada 3. sekmeden birlikte birkaç boşluğu çözün, sonra öğrenciler kitaptan tamamlasın.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const vocab = [
+      { word: "earrings", tr: "küpeler", emoji: "✨💍", cat: "new" },
+      { word: "a necklace", tr: "kolye", emoji: "📿", cat: "new" },
+      { word: "sunglasses", tr: "güneş gözlüğü", emoji: "🕶️", cat: "new" },
+      { word: "a jumper", tr: "kazak", emoji: "🧶", cat: "new" },
+      { word: "a sweatshirt", tr: "sweatshirt", emoji: "👚", cat: "new" },
+      { word: "a uniform", tr: "üniforma", emoji: "🎽", cat: "new" },
+      { word: "boots", tr: "botlar", emoji: "🥾", cat: "new" },
+      { word: "a bag", tr: "çanta", emoji: "👜", cat: "easy" },
+      { word: "a coat", tr: "kaban / mont", emoji: "🧥", cat: "easy" },
+      { word: "shoes", tr: "ayakkabılar", emoji: "👞", cat: "easy" },
+      { word: "jeans", tr: "kot pantolon", emoji: "👖", cat: "easy" },
+      { word: "a jacket", tr: "ceket", emoji: "🧥", cat: "easy" },
+      { word: "a skirt", tr: "etek", emoji: "👗", cat: "easy" },
+      { word: "a dress", tr: "elbise", emoji: "💃", cat: "easy" },
+      { word: "socks", tr: "çoraplar", emoji: "🧦", cat: "easy" }
+    ];
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB";
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderCards(filter = "all") {
+      const grid = document.getElementById("cardGrid");
+      grid.innerHTML = "";
+      vocab
+        .filter(v => filter === "all" || v.cat === filter)
+        .forEach(item => {
+          const card = document.createElement("div");
+          card.className = "flashcard" + (item.cat === "new" ? " new-word" : "");
+          card.innerHTML = `
+            ${item.cat === "new" ? '<span class="badge">YENİ</span>' : ''}
+            <span class="emoji">${item.emoji}</span>
+            <div class="word">${item.word}</div>
+            <div class="meaning" data-tr="${item.tr}">?</div>
+            <button class="speak-btn" type="button">🔊 Dinle</button>
+          `;
+          card.addEventListener("click", (e) => {
+            if (e.target.classList.contains("speak-btn")) {
+              speak(item.word);
+              return;
+            }
+            const m = card.querySelector(".meaning");
+            m.textContent = m.textContent === "?" ? m.dataset.tr : "?";
+            speak(item.word);
+          });
+          grid.appendChild(card);
+        });
+    }
+
+    function filterCards(cat, btn) {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards(cat);
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+      if (id === "quiz" && totalQ === 0) nextQuestion();
+    }
+
+    let score = 0, totalQ = 0, currentAns = null, answered = false;
+
+    function nextQuestion() {
+      answered = false;
+      document.getElementById("quizMsg").textContent = "";
+      const target = vocab[Math.floor(Math.random() * vocab.length)];
+      currentAns = target;
+      document.getElementById("quizEmoji").textContent = target.emoji;
+      const pool = [target];
+      while (pool.length < 4) {
+        const rand = vocab[Math.floor(Math.random() * vocab.length)];
+        if (!pool.includes(rand)) pool.push(rand);
+      }
+      pool.sort(() => Math.random() - 0.5);
+      const box = document.getElementById("quizOptions");
+      box.innerHTML = "";
+      pool.forEach(opt => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = opt.word;
+        b.onclick = () => {
+          if (answered) return;
+          answered = true;
+          totalQ++;
+          if (opt.word === currentAns.word) {
+            score++;
+            b.classList.add("correct");
+            document.getElementById("quizMsg").textContent = "Harika! " + currentAns.word + " = " + currentAns.tr;
+          } else {
+            b.classList.add("wrong");
+            document.getElementById("quizMsg").textContent = "Doğrusu: " + currentAns.word + " (" + currentAns.tr + ")";
+          }
+          speak(currentAns.word);
+          document.getElementById("quizScore").textContent = `Skor: ${score} / ${totalQ}`;
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function checkCloze() {
+      const inputs = document.querySelectorAll("#cloze input");
+      let ok = 0;
+      inputs.forEach(inp => {
+        const val = inp.value.trim().toLowerCase();
+        const ans = inp.dataset.ans.toLowerCase();
+        inp.classList.remove("ok", "err");
+        if (val === ans) {
+          inp.classList.add("ok");
+          ok++;
+        } else {
+          inp.classList.add("err");
+        }
+      });
+      document.getElementById("clozeMsg").textContent = `${ok} / ${inputs.length} doğru!`;
+    }
+
+    function showClozeAnswers() {
+      document.querySelectorAll("#cloze input").forEach(inp => {
+        inp.value = inp.dataset.ans;
+        inp.classList.remove("err");
+        inp.classList.add("ok");
+      });
+      document.getElementById("clozeMsg").textContent = "Tüm doğru yanıtlar gösterildi.";
+    }
+
+    function resetCloze() {
+      document.querySelectorAll("#cloze input").forEach(inp => {
+        if (inp.dataset.ans === "skirt") return;
+        inp.value = "";
+        inp.classList.remove("ok", "err");
+      });
+      document.getElementById("clozeMsg").textContent = "";
+    }
+
+    renderCards("all");
+  </script>
+</body>
+</html>

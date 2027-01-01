@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İlkokul İngilizce Portalı (2–3–4. Sınıf)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    header h1 { font-size: 1.6rem; letter-spacing: -0.02em; }
+    header p { opacity: 0.92; font-size: 0.96rem; margin-top: 4px; }
+    .grade-tabs {
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px;
+      border-radius: 14px;
+    }
+    .grade-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .grade-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .grade-btn.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-head h2 { font-size: 1.2rem; }
+    .section-head span { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .theme-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .theme-card.ready {
+      border-color: #93c5fd;
+    }
+    .theme-card.ready:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .theme-card.soon {
+      opacity: 0.65;
+      cursor: default;
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .badge.ready { background: #dcfce7; color: #166534; }
+    .badge.soon { background: #e2e8f0; color: #475569; }
+    .theme-code { font-size: 0.85rem; color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    .theme-title { font-size: 1.18rem; font-weight: 700; color: var(--text); }
+    .detail-view {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .detail-view.active { display: block; }
+    .back-btn {
+      border: none;
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .back-btn:hover { background: #cbd5e1; }
+    .mat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .mat-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: 0.16s;
+    }
+    .mat-card:hover { border-color: var(--primary); background: #eff6ff; }
+    .mat-top { display: flex; justify-content: space-between; align-items: center; }
+    .mat-type { font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #e0e7ff; color: var(--primary-dark); }
+    .mat-type.song { background: #fef3c7; color: #92400e; }
+    .mat-type.poster { background: #fce7f3; color: #9d174d; }
+    .mat-type.plan { background: #dcfce7; color: #166534; }
+    .mat-page { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .mat-title { font-size: 1.05rem; font-weight: 700; }
+    .mat-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.4; flex: 1; }
+    .mat-btn {
+      margin-top: 8px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .mat-btn:hover { background: var(--primary-dark); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 26px;
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      header { padding: 18px; }
+      .grade-btn { padding: 10px 14px; font-size: 0.92rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>İlkokul İngilizce Portalı</h1>
+        <p id="gradeSubtitle">3. Sınıf • İlkokul İngilizce (A1.2 – TYMM)</p>
+      </div>
+      <div class="grade-tabs" id="gradeTabs"></div>
+    </header>
+
+    <main id="themesView">
+      <div class="section-head">
+        <h2 id="themesHeading">3. Sınıf Temaları</h2>
+        <span id="themesStats"></span>
+      </div>
+      <div class="theme-grid" id="themeGrid"></div>
+    </main>
+
+    <section id="detailView" class="detail-view">
+      <button class="back-btn" onclick="closeDetail()">← Temalara Dön</button>
+      <div class="theme-code" id="detailCode"></div>
+      <h2 id="detailTitle" style="font-size:1.5rem;margin-top:2px;"></h2>
+      <div class="mat-grid" id="matGrid"></div>
+    </section>
+
+    <footer>
+      Yeni materyal eklemek için dosyayı ilgili <code>g{sınıf}/t{tema}/</code> klasörüne atıp <code>themes.js</code> dosyasına ekleyin.
+    </footer>
+  </div>
+
+  <!-- GitHub Pages ve USB için dış veri dosyası -->
+  <script src="themes.js"></script>
+  <script>
+    // Tek dosya önizlemesi (Canvas) için yedek veri
+    const DATA = window.THEMES_DATA || {
+      g2: {
+        label: "2. Sınıf",
+        subtitle: "İlkokul İngilizce (A1.1)",
+        themes: [
+          { id: "t1", code: "Theme 1", title: "School Life", materials: [] },
+          { id: "t2", code: "Theme 2", title: "Classroom Life", materials: [] },
+          { id: "t3", code: "Theme 3", title: "Personal Life", materials: [] },
+          { id: "t4", code: "Theme 4", title: "Family Life", materials: [] },
+          { id: "t5", code: "Theme 5", title: "Homes & Houses & The Neighbourhood", materials: [] },
+          { id: "t6", code: "Theme 6", title: "Life in the City & The World", materials: [] }
+        ]
+      },
+      g3: {
+        label: "3. Sınıf",
+        subtitle: "İlkokul İngilizce (A1.2 – TYMM)",
+        themes: [
+          { id: "t1", code: "Theme 1", title: "School Life", materials: [] },
+          { id: "t2", code: "Theme 2", title: "Classroom Life", materials: [] },
+          {
+            id: "t3",
+            code: "Theme 3",
+            title: "Personal Life",
+            materials: [
+              { type: "app", page: "s. 64", title: "Giysiler ve Aksesuarlar (Akıllı Tahta)", desc: "15 görsel kart, sesli dinleme, Quiz ve Ex. 11", url: "g3/t3/t3_s64_akilli_tahta.html" },
+              { type: "song", page: "s. 64", title: "Wardrobe Isınma Şarkısı", desc: "Sayfa 64 hedef kelimeleri (TPR uyumlu, 1:43)", url: "g3/t3/t3_s64_song.mp4" },
+              { type: "poster", page: "s. 64", title: "Kelime Posteri 1 (Yeni / Zor 8 Kelime)", desc: "sweatshirt, jumper, uniform, boots, earrings, necklace, sunglasses, coat", url: "g3/t3/t3_s64_poster1.jpg" },
+              { type: "poster", page: "s. 64", title: "Kelime Posteri 2 (7 Kelime + Scarf)", desc: "bag, shoes, jeans, jacket, skirt, dress, socks, scarf", url: "g3/t3/t3_s64_poster2.jpg" },
+              { type: "plan", page: "s. 58–74", title: "Theme 3 Günlük Ders Planları (10 Ders)", desc: "MEB TYMM resmi 23 öğrenme çıktısıyla (Google Doküman)", url: "https://docs.google.com/document/d/1pgXLKtb3DY3eCc-nwgu2dvdiB2QVK4_ORrzUQlT6bUk/edit?usp=drivesdk&ouid=114015952147671686577", external: true }
+            ]
+          },
+          { id: "t4", code: "Theme 4", title: "Family Life", materials: [] },
+          { id: "t5", code: "Theme 5", title: "Homes & Houses & The Neighbourhood", materials: [] },
+          { id: "t6", code: "Theme 6", title: "Life in the City & The World", materials: [] }
+        ]
+      },
+      g4: {
+        label: "4. Sınıf",
+        subtitle: "İlkokul İngilizce",
+        themes: [
+          { id: "t1", code: "Theme 1", title: "Tema 1", materials: [] },
+          { id: "t2", code: "Theme 2", title: "Tema 2", materials: [] },
+          { id: "t3", code: "Theme 3", title: "Tema 3", materials: [] },
+          { id: "t4", code: "Theme 4", title: "Tema 4", materials: [] },
+          { id: "t5", code: "Theme 5", title: "Tema 5", materials: [] },
+          { id: "t6", code: "Theme 6", title: "Tema 6", materials: [] }
+        ]
+      }
+    };
+
+    const TYPE_LABELS = {
+      app: "Akıllı Tahta",
+      song: "Şarkı / Ses",
+      poster: "Görsel / Poster",
+      plan: "Ders Planı"
+    };
+
+    let currentGrade = "g3";
+
+    function renderTabs() {
+      const box = document.getElementById("gradeTabs");
+      box.innerHTML = "";
+      Object.keys(DATA).forEach(key => {
+        const b = document.createElement("button");
+        b.className = "grade-btn" + (key === currentGrade ? " active" : "");
+        b.textContent = DATA[key].label;
+        b.onclick = () => {
+          currentGrade = key;
+          closeDetail();
+          renderTabs();
+          renderThemes();
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function renderThemes() {
+      const g = DATA[currentGrade];
+      document.getElementById("gradeSubtitle").textContent = `${g.label} • ${g.subtitle}`;
+      document.getElementById("themesHeading").textContent = `${g.label} Temaları`;
+      const readyCount = g.themes.filter(t => t.materials && t.materials.length > 0).length;
+      document.getElementById("themesStats").textContent = `${readyCount} / ${g.themes.length} tema aktif`;
+
+      const grid = document.getElementById("themeGrid");
+      grid.innerHTML = "";
+      g.themes.forEach(t => {
+        const count = t.materials ? t.materials.length : 0;
+        const card = document.createElement("div");
+        card.className = "theme-card " + (count > 0 ? "ready" : "soon");
+        card.innerHTML = `
+          <div class="theme-code">${t.code}</div>
+          <div class="theme-title">${t.title}</div>
+          <span class="badge ${count > 0 ? "ready" : "soon"}">
+            ${count > 0 ? `Aç • ${count} Materyal` : "Yakında"}
+          </span>
+        `;
+        if (count > 0) card.onclick = () => openDetail(t);
+        grid.appendChild(card);
+      });
+    }
+
+    function openDetail(theme) {
+      document.getElementById("themesView").style.display = "none";
+      const d = document.getElementById("detailView");
+      d.classList.add("active");
+      document.getElementById("detailCode").textContent = `${DATA[currentGrade].label} • ${theme.code}`;
+      document.getElementById("detailTitle").textContent = theme.title;
+
+      const grid = document.getElementById("matGrid");
+      grid.innerHTML = "";
+      theme.materials.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "mat-card";
+        card.innerHTML = `
+          <div class="mat-top">
+            <span class="mat-type ${m.type}">${TYPE_LABELS[m.type] || "Materyal"}</span>
+            <span class="mat-page">${m.page || ""}</span>
+          </div>
+          <div class="mat-title">${m.title}</div>
+          <div class="mat-desc">${m.desc || ""}</div>
+          <a class="mat-btn" href="${m.url}" target="${m.external ? "_blank" : "_self"}" rel="noopener">
+            Aç →
+          </a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function closeDetail() {
+      document.getElementById("detailView").classList.remove("active");
+      document.getElementById("themesView").style.display = "block";
+    }
+
+    renderTabs();
+    renderThemes();
+  </script>
+</body>
+</html>
