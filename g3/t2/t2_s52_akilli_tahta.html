@@ -388,7 +388,7 @@
       <div class="quiz-box">
         <div class="score-pill dark" id="quizScore">Puan: 0 / 0</div>
         <div class="quiz-icon" id="quizIcon"></div>
-        <div class="quiz-prompt">Bu nedir?</div>
+        <div class="quiz-prompt" id="quizPrompt">What is it?</div>
         <div class="options" id="quizOptions"></div>
         <div class="status-msg" id="quizMsg"></div>
         <button class="primary-btn" id="nextQuizBtn">Sonraki Soru</button>
@@ -568,6 +568,7 @@
       document.getElementById("quizMsg").textContent = "";
       qAnswer = words[Math.floor(Math.random() * words.length)];
       document.getElementById("quizIcon").innerHTML = imgs[qAnswer.en];
+      document.getElementById("quizPrompt").textContent = (qAnswer.en === "paintbrushes" || (!/^an?\s/i.test(qAnswer.en) && qAnswer.en.endsWith("s"))) ? "What are they?" : "What is it?";
       const pool = [qAnswer.en];
       while (pool.length < 4) {
         const pick = words[Math.floor(Math.random() * words.length)].en;
