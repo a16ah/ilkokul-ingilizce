@@ -28,6 +28,27 @@ window.THEMES_DATA = {
         materials: [
           {
             type: "app",
+            page: "s. 62",
+            title: "Vücudun Bölümleri (Akıllı Tahta)",
+            desc: "13 kitap kelimesi + a tooth, Hızlı Quiz, Tekil/Çoğul ve TPR",
+            url: "g3/t3/t3_s62_akilli_tahta.html"
+          },
+          {
+            type: "poster",
+            page: "s. 62",
+            title: "Kelime Posteri 1 (Yeni / Düzensiz 8 Kelime)",
+            desc: "eyelashes, eyebrow, chin, back, tooth, teeth, foot, feet",
+            url: "g3/t3/t3_s62_poster1.jpg"
+          },
+          {
+            type: "poster",
+            page: "s. 62",
+            title: "Kelime Posteri 2 (Tanıdık 6 Kelime)",
+            desc: "hair, ear, nose, arm, hand, leg",
+            url: "g3/t3/t3_s62_poster2.jpg"
+          },
+          {
+            type: "app",
             page: "s. 64",
             title: "Giysiler ve Aksesuarlar (Akıllı Tahta)",
             desc: "15 görsel kart, sesli dinleme, Quiz ve Ex. 11",
