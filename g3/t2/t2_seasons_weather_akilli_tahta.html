@@ -302,7 +302,7 @@
       <div class="quiz-box">
         <div class="score-pill dark" id="quizScore">Puan: 0 / 0</div>
         <div class="quiz-icon" id="quizIcon"></div>
-        <div class="quiz-prompt">How is the weather?</div>
+        <div class="quiz-prompt" id="quizPrompt">How is the weather?</div>
         <div class="options" id="quizOptions"></div>
         <div class="status-msg" id="quizMsg"></div>
         <button class="primary-btn" id="nextQuizBtn">Sonraki Soru</button>
@@ -435,6 +435,7 @@
       document.getElementById("quizMsg").textContent = "";
       qAnswer = words[Math.floor(Math.random() * words.length)];
       document.getElementById("quizIcon").innerHTML = imgs[qAnswer.en];
+      document.getElementById("quizPrompt").textContent = qAnswer.cat === "season" ? "What season is it?" : "How is the weather?";
       const pool = [qAnswer.en];
       while (pool.length < 4) {
         const pick = words[Math.floor(Math.random() * words.length)].en;
