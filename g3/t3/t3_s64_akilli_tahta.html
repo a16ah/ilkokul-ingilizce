@@ -286,7 +286,7 @@
       <div class="quiz-box">
         <div class="score-pill" id="quizScore">Skor: 0 / 0</div>
         <div class="quiz-icon" id="quizIcon"></div>
-        <div class="quiz-prompt">Bu hangisi? Doğru kelimeyi seç ve seslendir:</div>
+        <div class="quiz-prompt" id="quizPrompt">What is it?</div>
         <div class="options" id="quizOptions"></div>
         <div class="status-msg" id="quizMsg"></div>
         <button class="primary-btn" onclick="nextQuestion()" style="margin-top:8px;">Sonraki Soru →</button>
@@ -439,6 +439,7 @@
       const target = vocab[Math.floor(Math.random() * vocab.length)];
       currentAns = target;
       document.getElementById("quizIcon").innerHTML = svgs[target.word];
+      document.getElementById("quizPrompt").textContent = (!/^an?\s/i.test(target.word) && target.word.endsWith("s")) ? "What are they?" : "What is it?";
       const pool = [target];
       while (pool.length < 4) {
         const rand = vocab[Math.floor(Math.random() * vocab.length)];
