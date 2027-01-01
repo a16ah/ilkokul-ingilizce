@@ -34,6 +34,13 @@ window.THEMES_DATA = {
             url: "g3/t3/t3_s62_akilli_tahta.html"
           },
           {
+            type: "song",
+            page: "s. 62",
+            title: "Parts of the Body Isınma Şarkısı",
+            desc: "Sayfa 62 hedef kelimeleri (TPR uyumlu, 1:32)",
+            url: "g3/t3/t3_s62_song.mp4"
+          },
+          {
             type: "poster",
             page: "s. 62",
             title: "Kelime Posteri 1 (Yeni / Düzensiz 8 Kelime)",
@@ -46,6 +53,34 @@ window.THEMES_DATA = {
             title: "Kelime Posteri 2 (Tanıdık 6 Kelime)",
             desc: "hair, ear, nose, arm, hand, leg",
             url: "g3/t3/t3_s62_poster2.jpg"
+          },
+          {
+            type: "app",
+            page: "s. 63",
+            title: "Zıt Sıfatlar (Akıllı Tahta)",
+            desc: "8 zıt sıfat çifti (16 kelime), Hızlı Quiz ve Ex. 9 Daire İçine Al",
+            url: "g3/t3/t3_s63_akilli_tahta.html"
+          },
+          {
+            type: "song",
+            page: "s. 63",
+            title: "Opposites Isınma Şarkısı",
+            desc: "8 zıt sıfat çifti (TPR uyumlu, 1:45)",
+            url: "g3/t3/t3_s63_song.mp4"
+          },
+          {
+            type: "poster",
+            page: "s. 63",
+            title: "Zıt Sıfatlar Posteri 1",
+            desc: "strong, weak, happy, sad, tall, short, old, young",
+            url: "g3/t3/t3_s63_poster1.jpg"
+          },
+          {
+            type: "poster",
+            page: "s. 63",
+            title: "Zıt Sıfatlar Posteri 2",
+            desc: "hardworking, lazy, good, bad, beautiful, ugly, fat, thin",
+            url: "g3/t3/t3_s63_poster2.jpg"
           },
           {
             type: "app",
@@ -74,6 +109,27 @@ window.THEMES_DATA = {
             title: "Kelime Posteri 2 (7 Kelime + Scarf)",
             desc: "bag, shoes, jeans, jacket, skirt, dress, socks, scarf",
             url: "g3/t3/t3_s64_poster2.jpg"
+          },
+          {
+            type: "app",
+            page: "s. 65",
+            title: "Hava Durumu ve Giysiler (Akıllı Tahta)",
+            desc: "8 hava durumu kartı, Ne Giyelim?, Quiz ve Ex. 12",
+            url: "g3/t3/t3_s65_akilli_tahta.html"
+          },
+          {
+            type: "song",
+            page: "s. 65",
+            title: "Weather & Clothes Isınma Şarkısı",
+            desc: "Hava durumu ve giysi kalıpları (TPR uyumlu, 1:47)",
+            url: "g3/t3/t3_s65_song.mp4"
+          },
+          {
+            type: "poster",
+            page: "s. 65",
+            title: "Hava Durumu Posteri",
+            desc: "sunny, rainy, snowy, windy, hot, warm, cold, cloudy",
+            url: "g3/t3/t3_s65_poster1.jpg"
           },
           {
             type: "plan",
