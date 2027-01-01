@@ -20,7 +20,154 @@ window.THEMES_DATA = {
     subtitle: "İlkokul İngilizce (A1.2 – TYMM)",
     themes: [
       { id: "t1", code: "Theme 1", title: "School Life", materials: [] },
-      { id: "t2", code: "Theme 2", title: "Classroom Life", materials: [] },
+      {
+        id: "t2",
+        code: "Theme 2",
+        title: "Classroom Life",
+        materials: [
+          {
+            type: "app",
+            page: "s. 41–42",
+            title: "Sınıf İçi Yönergeler (Akıllı Tahta)",
+            desc: "12 yönerge kartı, Hızlı Quiz, Simon Says (TPR) ve Classroom Language",
+            url: "g3/t2/t2_instructions_akilli_tahta.html"
+          },
+          {
+            type: "song",
+            page: "s. 41–42",
+            title: "Classroom Instructions Isınma Şarkısı",
+            desc: "Sınıf içi yönergeler (TPR uyumlu, 1:42)",
+            url: "g3/t2/t2_instructions_song.mp4"
+          },
+          {
+            type: "poster",
+            page: "s. 41–42",
+            title: "Sınıf İçi Yönergeler Posteri 1",
+            desc: "Open/Close your book, Take your seat, Listen and repeat, Watch the video, May I come in?",
+            url: "g3/t2/t2_instructions_poster1.jpg"
+          },
+          {
+            type: "poster",
+            page: "s. 41–42",
+            title: "Sınıf İçi Yönergeler Posteri 2",
+            desc: "Colour it, Circle it, Work in pairs, Match the words, Answer the question, Speak louder",
+            url: "g3/t2/t2_instructions_poster2.jpg"
+          },
+          {
+            type: "app",
+            page: "s. 44",
+            title: "Okul Dersleri ve Ders Programı (Akıllı Tahta)",
+            desc: "9 kitap dersi + Free Activities, etkileşimli ders programı (Ex. 10), Quiz ve günler",
+            url: "g3/t2/t2_s44_akilli_tahta.html"
+          },
+          {
+            type: "song",
+            page: "s. 44",
+            title: "School Subjects & Timetable Isınma Şarkısı",
+            desc: "Dersler, günler ve What time is it? (1:50)",
+            url: "g3/t2/t2_s44_song.mp4"
+          },
+          {
+            type: "poster",
+            page: "s. 44",
+            title: "Okul Dersleri Posteri",
+            desc: "Life Study, Maths, Turkish, English, Music, Science, PE, Art, Sports",
+            url: "g3/t2/t2_s44_poster1.jpg"
+          },
+          {
+            type: "app",
+            page: "s. 45",
+            title: "Mevsimler ve Hava Durumu (Akıllı Tahta)",
+            desc: "4 mevsim + 6 hava durumu kartı, Hangi Mevsimde? ve How is the weather? Quizi",
+            url: "g3/t2/t2_seasons_weather_akilli_tahta.html"
+          },
+          {
+            type: "song",
+            page: "s. 45",
+            title: "Seasons & Weather Isınma Şarkısı",
+            desc: "Mevsimler ve hava durumu kalıpları (1:44)",
+            url: "g3/t2/t2_seasons_weather_song.mp4"
+          },
+          {
+            type: "poster",
+            page: "s. 45",
+            title: "Mevsimler Posteri (Seasons of the Year)",
+            desc: "spring, summer, autumn, winter",
+            url: "g3/t2/t2_seasons_poster.jpg"
+          },
+          {
+            type: "poster",
+            page: "s. 45",
+            title: "Hava Durumu Posteri (Weather)",
+            desc: "sunny, rainy, snowy, warm, windy, freezing",
+            url: "g3/t2/t2_weather_poster.jpg"
+          },
+          {
+            type: "app",
+            page: "s. 46 & s. 53",
+            title: "20–50 Sayıları (Akıllı Tahta)",
+            desc: "20–50 (+51–60) kartlar, Ex. 22 Matematik, Dinle & Bul Quizi ve 3×3 Number Bingo",
+            url: "g3/t2/t2_s46_s53_akilli_tahta.html"
+          },
+          {
+            type: "song",
+            page: "s. 46 & s. 53",
+            title: "Numbers 20–50 Isınma Şarkısı",
+            desc: "20–50 sayıları ritmik sayma (2:01)",
+            url: "g3/t2/t2_s46_song.mp4"
+          },
+          {
+            type: "poster",
+            page: "s. 46",
+            title: "20–50 Sayıları Posteri",
+            desc: "twenty, thirty, forty, fifty ve örnek kalıp",
+            url: "g3/t2/t2_s46_poster1.jpg"
+          },
+          {
+            type: "poster",
+            page: "Ek",
+            title: "1–20 Sayıları Posteri",
+            desc: "1'den 20'ye tüm sayılar",
+            url: "g3/t2/t2_numbers_1_20_poster.jpg"
+          },
+          {
+            type: "poster",
+            page: "Ek",
+            title: "10–100 Onar Onar Sayılar Posteri",
+            desc: "ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred",
+            url: "g3/t2/t2_numbers_10_100_poster.jpg"
+          },
+          {
+            type: "app",
+            page: "s. 52",
+            title: "Sınıf Mobilya, Eşya ve Cihazları (Akıllı Tahta)",
+            desc: "9 kelime kartı, Grupla! (Ex. 21), Hızlı Quiz ve Cümle Pratiği",
+            url: "g3/t2/t2_s52_akilli_tahta.html"
+          },
+          {
+            type: "song",
+            page: "s. 52",
+            title: "Classroom Life Isınma Şarkısı",
+            desc: "Furniture, Objects ve Devices kelimeleri (1:42)",
+            url: "g3/t2/t2_s52_song.mp4"
+          },
+          {
+            type: "poster",
+            page: "s. 52",
+            title: "Classroom Life Posteri (3×3)",
+            desc: "bookshelf, locker, student's desk, map, paintbrushes, bin, mouse, keyboard, computer",
+            url: "g3/t2/t2_s52_poster1.jpg"
+          },
+          {
+            type: "plan",
+            page: "s. 37–56",
+            title: "Theme 2 Günlük Ders Planları (10 Ders)",
+            desc: "MEB TYMM resmi 23 öğrenme çıktısıyla (Google Doküman)",
+            url: "https://docs.google.com/document/d/14qzQOw2fV0xZMq9nSVOaoc_b_q2RUUE-cOQ4WL15lXc/edit?usp=drivesdk",
+            external: true
+          }
+        ]
+      },
       {
         id: "t3",
         code: "Theme 3",
