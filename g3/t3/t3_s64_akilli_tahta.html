@@ -145,6 +145,23 @@
       min-height: 20px;
       font-weight: 600;
     }
+    .flashcard.speaking { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59,110,245,0.22); }
+    .card-actions { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 10px;
+      border: none; background: #e0e7ff; color: var(--primary-dark);
+      cursor: pointer; transition: background 0.15s, transform 0.12s;
+    }
+    .icon-btn:hover { background: #c7d2fe; transform: scale(1.06); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .tr-btn {
+      height: 36px; padding: 0 10px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: #fff; color: var(--muted);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .tr-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .icon-wrap, .word { cursor: pointer; }
     .speak-btn {
       margin-top: 8px;
       border: none;
@@ -258,7 +275,7 @@
     <section id="cards" class="panel active">
       <div class="filter-bar">
         <button class="chip active" onclick="filterCards('all', this)">Tümü (15)</button>
-        <button class="chip" onclick="filterCards('new', this)">Yeni / Zor Kelimeler (7)</button>
+        <button class="chip" onclick="filterCards('new', this)">New Words (7)</button>
         <button class="chip" onclick="filterCards('easy', this)">Daha Tanıdık (8)</button>
         <span style="margin-left:auto;font-size:0.88rem;color:var(--muted);">Kartın üzerine tıkla → Türkçe anlamını aç</span>
       </div>
@@ -337,6 +354,7 @@
       { word: "socks", tr: "çoraplar", cat: "easy" }
     ];
 
+    const speakerIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Listen"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.18"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
     function speak(text) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
@@ -355,17 +373,26 @@
           const card = document.createElement("div");
           card.className = "flashcard" + (item.cat === "new" ? " new-word" : "");
           card.innerHTML = `
-            ${item.cat === "new" ? '<span class="badge">YENİ</span>' : ''}
-            <div class="icon-wrap">${svgs[item.word]}</div>
+            ${item.cat === "new" ? '<span class="badge">New</span>' : ''}
+            <div class="icon-wrap" title="Listen">${svgs[item.word]}</div>
             <div class="word">${item.word}</div>
-            <div class="meaning" data-tr="${item.tr}">?</div>
-            <button class="speak-btn" type="button">🔊 Dinle</button>
+            <div class="meaning" aria-live="polite"></div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" title="Listen" aria-label="Listen ${item.word}">${speakerIcon}</button>
+              <button class="tr-btn" type="button" title="Türkçe anlamı">TR</button>
+            </div>
           `;
-          card.addEventListener("click", (e) => {
-            if (e.target.classList.contains("speak-btn")) { speak(item.word); return; }
-            const m = card.querySelector(".meaning");
-            m.textContent = m.textContent === "?" ? m.dataset.tr : "?";
+          const playWord = () => {
             speak(item.word);
+            card.classList.add("speaking");
+            setTimeout(() => card.classList.remove("speaking"), 450);
+          };
+          card.querySelector(".icon-wrap").addEventListener("click", playWord);
+          card.querySelector(".word").addEventListener("click", playWord);
+          card.querySelector(".icon-btn").addEventListener("click", playWord);
+          card.querySelector(".tr-btn").addEventListener("click", () => {
+            const m = card.querySelector(".meaning");
+            m.textContent = m.textContent ? "" : item.tr;
           });
           grid.appendChild(card);
         });

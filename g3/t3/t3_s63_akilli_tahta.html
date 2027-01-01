@@ -92,6 +92,23 @@
     .icon-wrap img { width: 108px; height: 108px; object-fit: contain; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; }
     .word { font-size: 1.08rem; font-weight: 700; color: var(--text); }
     .meaning { font-size: 0.9rem; color: var(--primary-dark); margin-top: 4px; min-height: 20px; font-weight: 600; }
+    .flashcard.speaking { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59,110,245,0.22); }
+    .card-actions { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 10px;
+      border: none; background: #e0e7ff; color: var(--primary-dark);
+      cursor: pointer; transition: background 0.15s, transform 0.12s;
+    }
+    .icon-btn:hover { background: #c7d2fe; transform: scale(1.06); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .tr-btn {
+      height: 36px; padding: 0 10px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: #fff; color: var(--muted);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .tr-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .icon-wrap, .word { cursor: pointer; }
     .speak-btn {
       margin-top: 8px;
       border: none;
@@ -334,6 +351,7 @@
   }
 ];
 
+    const speakerIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Listen"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.18"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
     function speak(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -361,15 +379,25 @@
           const card = document.createElement('div');
           card.className = 'flashcard';
           card.innerHTML = `
-            <div class="icon-wrap">${imgs[v.en]}</div>
+            <div class="icon-wrap" title="Listen">${imgs[v.en]}</div>
             <div class="word">${v.en}</div>
-            <div class="meaning">?</div>
-            <button class="speak-btn" type="button">Dinle</button>
+            <div class="meaning" aria-live="polite"></div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" title="Listen" aria-label="Listen ${v.en}">${speakerIcon}</button>
+              <button class="tr-btn" type="button" title="Türkçe anlamı">TR</button>
+            </div>
           `;
-          card.addEventListener('click', (e) => {
-            if (e.target.classList.contains('speak-btn')) { speak(v.en); return; }
+          const playWord = () => {
+            speak(v.en);
+            card.classList.add('speaking');
+            setTimeout(() => card.classList.remove('speaking'), 450);
+          };
+          card.querySelector('.icon-wrap').addEventListener('click', playWord);
+          card.querySelector('.word').addEventListener('click', playWord);
+          card.querySelector('.icon-btn').addEventListener('click', playWord);
+          card.querySelector('.tr-btn').addEventListener('click', () => {
             const m = card.querySelector('.meaning');
-            m.textContent = m.textContent === '?' ? v.tr : '?';
+            m.textContent = m.textContent ? '' : v.tr;
           });
           cardGrid.appendChild(card);
         });
@@ -401,9 +429,9 @@
         <div class="pair-imgs">${imgs[a]}<span class="arrow">↔</span>${imgs[b]}</div>
         <div class="pair-label">${a} ↔ ${b}</div>
         <div class="pair-note">${tr}</div>
-        <button class="speak-btn" type="button">Dinle</button>
+        <button class="icon-btn" type="button" title="Listen" aria-label="Listen" style="margin:8px auto 0;">${speakerIcon}</button>
       `;
-      el.querySelector('.speak-btn').addEventListener('click', () => speak(`${a}. ${b}.`));
+      el.querySelector('.icon-btn').addEventListener('click', () => speak(`${a}. ${b}.`));
       pairGrid.appendChild(el);
     });
 
