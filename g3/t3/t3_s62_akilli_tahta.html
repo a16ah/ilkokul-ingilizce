@@ -144,6 +144,23 @@
       min-height: 20px;
       font-weight: 600;
     }
+    .flashcard.speaking { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59,110,245,0.22); }
+    .card-actions { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 10px;
+      border: none; background: #e0e7ff; color: var(--primary-dark);
+      cursor: pointer; transition: background 0.15s, transform 0.12s;
+    }
+    .icon-btn:hover { background: #c7d2fe; transform: scale(1.06); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .tr-btn {
+      height: 36px; padding: 0 10px; border-radius: 10px;
+      border: 1px solid #cbd5e1; background: #fff; color: var(--muted);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .tr-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .meaning { font-size: 0.88rem; color: var(--primary-dark); margin-top: 6px; min-height: 18px; font-weight: 600; }
     .speak-btn {
       margin-top: 8px;
       border: none;
@@ -211,6 +228,7 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .primary-btn svg { width: 22px; height: 22px; display: block; }
     .primary-btn:hover { background: var(--primary-dark); }
     .pair-grid {
       display: grid;
@@ -288,7 +306,7 @@
     <section id="cards" class="panel active">
       <div class="filter-bar">
         <button class="chip active" data-filter="all">Tümü (14)</button>
-        <button class="chip" data-filter="new">Yeni / Önemli (8)</button>
+        <button class="chip" data-filter="new">New (8)</button>
         <button class="chip" data-filter="known">Tanıdık (6)</button>
       </div>
       <div id="cardGrid" class="grid"></div>
@@ -321,7 +339,7 @@
         <div class="tpr-cmd" id="tprCmd">Touch your nose!</div>
         <div class="tpr-tr" id="tprTr">Burnuna dokun!</div>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-          <button class="primary-btn" id="tprSpeakBtn">Dinle</button>
+          <button class="primary-btn" id="tprSpeakBtn" aria-label="Listen" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;"></button>
           <button class="tab-btn" id="tprRandBtn" style="background:#e0e7ff; color:var(--primary-dark);">Rastgele Komut</button>
         </div>
       </div>
@@ -420,6 +438,7 @@
   }
 ];
 
+    const speakerIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Listen"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.18"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
     function speak(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -449,19 +468,26 @@
           const card = document.createElement('div');
           card.className = 'flashcard' + (v.isNew ? ' new-word' : '');
           card.innerHTML = `
-            ${v.isNew ? '<span class="badge">Yeni</span>' : ''}
-            <div class="icon-wrap">${imgs[v.en]}</div>
+            ${v.isNew ? '<span class="badge">New</span>' : ''}
+            <div class="icon-wrap" title="Sesli dinle">${imgs[v.en]}</div>
             <div class="word">${v.en}</div>
-            <div class="meaning" data-tr="${v.tr}">?</div>
-            <button class="speak-btn" type="button">Dinle</button>
+            <div class="meaning" aria-live="polite"></div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" title="Listen" aria-label="Listen ${v.en}">${speakerIcon}</button>
+              <button class="tr-btn" type="button" title="Türkçe anlamı">TR</button>
+            </div>
           `;
-          card.addEventListener('click', (e) => {
-            if (e.target.classList.contains('speak-btn')) {
-              speak(v.en);
-              return;
-            }
+          const playWord = () => {
+            speak(v.en);
+            card.classList.add('speaking');
+            setTimeout(() => card.classList.remove('speaking'), 450);
+          };
+          card.querySelector('.icon-wrap').addEventListener('click', playWord);
+          card.querySelector('.word').addEventListener('click', playWord);
+          card.querySelector('.icon-btn').addEventListener('click', playWord);
+          card.querySelector('.tr-btn').addEventListener('click', () => {
             const m = card.querySelector('.meaning');
-            m.textContent = m.textContent === '?' ? v.tr : '?';
+            m.textContent = m.textContent ? '' : v.tr;
           });
           cardGrid.appendChild(card);
         });
@@ -529,9 +555,9 @@
         </div>
         <div class="pair-label">${pair.s} → ${pair.p}</div>
         <div class="pair-note">${pair.note}</div>
-        <button class="speak-btn" type="button" style="margin-top:10px;">Dinle</button>
+        <button class="icon-btn" type="button" title="Listen" aria-label="Listen" style="margin:10px auto 0;">${speakerIcon}</button>
       `;
-      el.querySelector('.speak-btn').addEventListener('click', () => speak(`${pair.s}. ${pair.p}.`));
+      el.querySelector('.icon-btn').addEventListener('click', () => speak(`${pair.s}. ${pair.p}.`));
       pluralPairs.appendChild(el);
     });
 
@@ -556,7 +582,7 @@
       document.getElementById('tprCmd').textContent = cmd.en;
       document.getElementById('tprTr').textContent = cmd.tr;
     }
-    document.getElementById('tprSpeakBtn').addEventListener('click', () => speak(currentTpr.en));
+    const tprSpeakBtn = document.getElementById('tprSpeakBtn'); tprSpeakBtn.innerHTML = speakerIcon; tprSpeakBtn.addEventListener('click', () => speak(currentTpr.en));
     document.getElementById('tprRandBtn').addEventListener('click', () => {
       const next = tprCmds[Math.floor(Math.random() * tprCmds.length)];
       setTpr(next);
@@ -566,8 +592,8 @@
     tprCmds.forEach(c => {
       const row = document.createElement('div');
       row.className = 'tpr-item';
-      row.innerHTML = `<span><strong>${c.en}</strong> — ${c.tr}</span><button class="speak-btn" style="margin:0;">Dinle</button>`;
-      row.querySelector('.speak-btn').addEventListener('click', () => { setTpr(c); speak(c.en); });
+      row.innerHTML = `<span><strong>${c.en}</strong> — ${c.tr}</span><button class="icon-btn" type="button" title="Listen" aria-label="Listen" style="flex-shrink:0;">${speakerIcon}</button>`;
+      row.querySelector('.icon-btn').addEventListener('click', () => { setTpr(c); speak(c.en); });
       tprList.appendChild(row);
     });
   </script>
