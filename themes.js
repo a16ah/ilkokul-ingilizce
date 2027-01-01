@@ -59,7 +59,7 @@ window.THEMES_DATA = {
             page: "s. 58–74",
             title: "Theme 3 Günlük Ders Planları (10 Ders)",
             desc: "MEB TYMM resmi 23 öğrenme çıktısıyla (Google Doküman)",
-            url: "https://docs.google.com/document/d/1pgXLKtb3DY3eCc-nwgu2dvdiB2QVK4_ORrzUQlT6bUk/edit?usp=drivesdk&ouid=114015952147671686577",
+            url: "https://docs.google.com/document/d/1pgXLKtb3DY3eCc-nwgu2dvdiB2QVK4_ORrzUQlT6bUk/edit?usp=drivesdk",
             external: true
           }
         ]
